@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bindura Market Place | Vendor portal</title>
+<style>
+:root{--green:#123f32;--dark:#092c23;--gold:#d5b46b;--paper:#f7f7f1;--ink:#18372d;--muted:#64756b;--line:#dce2d9;--white:#fff;--red:#a43d32}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.6}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}a{color:inherit}button,.btn{cursor:pointer;border:0;border-radius:7px;padding:12px 22px;font-weight:650;display:inline-block;text-decoration:none;background:var(--green);color:white;text-align:center}.btn.gold,button.gold{background:var(--gold);color:var(--dark)}.btn.outline{background:transparent;color:var(--green);border:1px solid #a8b8ac}.btn.light{background:white;color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}
+header{background:white;border-bottom:1px solid var(--line)}nav{max-width:1200px;margin:auto;padding:20px 28px;display:flex;align-items:center;gap:28px}.brand{text-decoration:none;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.8px}.brand-mark{background:var(--green);color:var(--gold);width:37px;height:37px;display:grid;place-items:center;border-radius:50%;font-family:Georgia,serif;font-size:27px}.navlinks{display:flex;align-items:center;gap:24px;margin-left:auto}.navlinks a{text-decoration:none;font-size:13px;font-weight:600}.navlinks a[aria-current=page]{color:#8a641b;text-decoration:underline;text-underline-offset:7px}.menu{display:none;padding:7px 12px}
+.notice{padding:8px 24px;background:#eee9d8;text-align:center;font-size:12px;color:#584c2d}.wrap{max-width:1200px;margin:auto;padding:60px 28px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:750;color:#8a641b;margin-bottom:16px}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-1.5px;line-height:1.09}h1{font-size:clamp(38px,5.5vw,68px);max-width:760px;margin-bottom:24px}h2{font-size:38px}h3{font-size:18px;margin-bottom:8px}p{color:var(--muted)}.lead{font-size:17px;max-width:530px}.welcome{background:var(--green);color:white}.welcome .wrap{display:grid;grid-template-columns:1.08fr 1fr;gap:65px;align-items:center;padding-top:75px;padding-bottom:75px}.welcome p{color:#c8d6ce}.welcome .eyebrow{color:var(--gold)}.welcome h1 em{color:var(--gold);font-weight:400}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.small{font-size:12px}.welcome .small{color:#b8ccbf}.plan{background:#f8f6ea;color:var(--ink);padding:26px;border-radius:12px;box-shadow:0 24px 55px #041c2350;transform:rotate(2deg)}.plan-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.plan-top p{margin:0;color:var(--muted)}.roof{font-size:11px;text-align:center;letter-spacing:3px;border-top:5px solid var(--gold);padding:16px;color:var(--muted);margin-top:22px}.mini-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 22px}.mini-grid span{padding:9px 0;background:#e6ebdf;text-align:center;border-radius:4px;font-size:11px;font-weight:700}.mini-grid span:nth-child(4n){background:var(--green);color:white}.mini-grid span:nth-child(7n){background:var(--gold);color:var(--dark)}.plan-bottom{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.strip{background:#e9eddf;border-bottom:1px solid var(--line)}.strip>div{max-width:1200px;margin:auto;padding:19px 28px;display:flex;justify-content:space-between;gap:20px;font-size:12px;font-weight:650}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:30px}.section-head h2{margin-bottom:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:white;border:1px solid var(--line);padding:28px;border-radius:9px}.number{width:36px;height:36px;background:#f1ecd9;color:#725318;display:grid;place-items:center;border-radius:50%;font-size:12px;font-weight:700;margin-bottom:22px}.card p{font-size:14px}.card a{font-size:13px;font-weight:700}.band{background:#e9eddf;border-radius:10px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:45px}.band p{margin-bottom:0}.band h3{font-family:Georgia,serif;font-size:28px;font-weight:400}
+footer{border-top:1px solid var(--line)}footer>div{max-width:1200px;margin:auto;padding:30px 28px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}.intro{max-width:720px;margin-bottom:35px}.intro h1{font-size:48px}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.steps{counter-reset:step}.step{background:white;border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:14px}.step h3:before{counter-increment:step;content:"0" counter(step) " / ";color:#8a641b;margin-right:12px}.formbox{max-width:480px;margin:auto;background:white;border:1px solid var(--line);border-radius:12px;padding:34px}.formbox h1{font-size:38px}label{display:block;font-weight:600;font-size:13px;margin-bottom:18px}input,select{display:block;width:100%;padding:12px;margin-top:6px;background:#fcfcf9;border:1px solid #cbd4ca;border-radius:6px;color:var(--ink)}input[type=checkbox]{display:inline;width:auto;margin-right:8px}.full{width:100%}.hint{background:#f1f3e9;padding:16px;border-radius:6px;font-size:12px;color:var(--muted);margin:20px 0}.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:24px}.toolbar label{margin:0;min-width:150px}.toolbar input{min-width:220px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}.stat{background:white;border:1px solid var(--line);padding:22px;border-radius:8px}.stat span{display:block;font-size:12px;color:var(--muted)}.stat strong{font-size:30px;letter-spacing:-1px}.table-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:9px}.stall{padding:12px 4px;background:#e5ecdf;color:var(--green);border:1px solid #c7d4c0;font-size:12px}.stall.occupied{background:#f0e8ce;color:#725318;border-color:#dfcf9f}.stall.selected{outline:3px solid var(--green);outline-offset:1px}.legend{font-size:12px;margin:15px 0;color:var(--muted)}.scroll{overflow:auto;background:white;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:16px 20px;border-bottom:1px solid var(--line);font-size:13px}th{background:#edf0e6;font-size:11px;text-transform:uppercase;letter-spacing:.7px}.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#e4efdf;color:#285129}.badge.due{background:#f5e9d9;color:#885c18}.error{color:var(--red)}.receipt{border:1px dashed #b7c4af;padding:24px;margin:20px 0;background:white}.receipt strong{color:var(--green)}.hide{display:none!important}.success{padding:16px;background:#e5efdf;border-radius:6px;margin-bottom:20px;color:var(--green)}.text-btn{background:transparent;color:var(--green);padding:0;text-decoration:underline;font-size:13px}.page{min-height:65vh}.empty{padding:30px;text-align:center} @media(max-width:850px){nav{flex-wrap:wrap;gap:15px}.menu{display:block;margin-left:auto}.navlinks{display:none;width:100%;margin:0;flex-wrap:wrap;gap:18px}.navlinks.open{display:flex}.welcome .wrap{grid-template-columns:1fr;gap:30px}.plan{transform:none;max-width:540px}.cards{grid-template-columns:1fr}.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.table-grid{grid-template-columns:repeat(5,1fr)}.wrap{padding:40px 22px}.band,.section-head{align-items:start;flex-direction:column}.strip>div{flex-wrap:wrap}.intro h1{font-size:38px}footer>div{flex-direction:column}.formbox{padding:25px}.welcome .wrap{padding:45px 22px}.toolbar label{width:100%}}@media print{header,footer,.notice,.no-print{display:none}body{background:white}.wrap{padding:10px}.receipt{border:1px solid #aaa}}
+</style>
+<style>
+.stall.pending{background:#e5e8f0;color:#46516b;border-color:#c5ccdc}.stall:disabled{opacity:1;cursor:default}.badge.pending{background:#e5e8f0;color:#46516b}.badge.unpaid{background:#f5e9d9;color:#885c18}.queue-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;border:1px solid var(--line);border-radius:8px;background:white;margin-bottom:12px}.queue-item p{margin:4px 0}.queue-item button{white-space:nowrap}.queue-actions{display:grid;gap:8px;min-width:190px}.reject-form{padding:12px;background:#f7f7f1;border-radius:6px}.reject-form textarea{display:block;width:100%;min-height:80px;padding:10px;margin:6px 0 10px;border:1px solid #cbd4ca;border-radius:6px;font:inherit}.staff-mode .navlinks a:not(#account-link){display:none}.staff-mode footer{display:none}.staff-login-mode #account-link{display:none}@media(max-width:600px){.queue-item{align-items:flex-start;flex-direction:column}.queue-actions{width:100%}}
+</style>
+<style>
+.guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1100px;margin:0 auto}
+.language-switch{display:flex;align-items:center;gap:7px;margin-left:auto;color:var(--muted);font-size:11px;font-weight:700;white-space:nowrap}
+.language-switch select{width:auto;min-width:105px;margin:0;padding:8px 26px 8px 10px;font-size:12px}
+.staff-mode .language-switch{display:none}
+.walkin-panel{margin-bottom:26px}
+.walkin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.walkin-payment-option{display:flex;align-items:flex-start;gap:8px;margin:18px 0}
+.walkin-payment-option input{flex:0 0 auto;margin:3px 0 0}
+.walkin-panel .hint{margin:12px 0}
+.walkin-panel .error{margin:14px 0}
+.market-glance{margin-bottom:48px;padding:26px;background:#eef0e7;border:1px solid var(--line);border-radius:12px}
+.market-glance .section-head{align-items:center;margin-bottom:20px}
+.market-glance .section-head h2{font-size:30px}
+.glance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.glance-card{min-height:130px;padding:18px;background:white;border:1px solid var(--line);border-radius:8px}
+.glance-card-label{display:block;margin-bottom:8px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.glance-card strong{display:block;color:var(--green);font-family:Georgia,serif;font-size:23px;line-height:1.2}
+.glance-card p{margin:8px 0 0;font-size:12px}
+.glance-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.glance-links a{font-size:12px;font-weight:700}
+.guide-card{height:100%;margin:0;border-left:4px solid var(--green);box-shadow:0 8px 24px rgba(9,44,35,.07)}
+.guide-card-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.guide-card-heading .number{flex:0 0 36px;margin:0}
+.guide-card-heading h3{margin:0;font-family:Georgia,serif;font-size:21px;line-height:1.25;color:var(--green)}
+.guide-payment-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:8px 34px}
+.guide-payment-card .guide-card-heading{grid-column:1/-1}
+.guide-payment-card .guide-step-details{grid-column:1;grid-row:2}
+.guide-payment-visual{position:relative;grid-column:2;grid-row:2;display:grid;place-items:center;min-height:360px;padding:22px;border-radius:10px;background:linear-gradient(145deg,#edf0e6,#f5f0df);overflow:hidden}
+.guide-payment-visual:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:rgba(213,180,107,.2);filter:blur(2px)}
+.guide-payment-image{position:relative;display:block;width:min(100%,240px);max-height:420px;object-fit:contain;border:1px solid rgba(255,255,255,.8);border-radius:10px;box-shadow:0 18px 40px rgba(9,44,35,.22)}
+.guide-step-details p{max-width:850px}
+.guide-step-details .btn{margin-top:4px}
+.auth-mode .formbox{color:#fff;background-color:var(--green);background-image:linear-gradient(rgba(9,44,35,.74),rgba(9,44,35,.82)),url("assets/bindura-market.jpg");background-position:center,center 48%;background-size:cover,cover;background-repeat:no-repeat,no-repeat;box-shadow:0 20px 55px rgba(4,28,35,.45)}
+.auth-mode .formbox .eyebrow{color:var(--gold)}
+.auth-mode .formbox p:not(.hint):not(.error){color:#e1e9e4}
+.auth-mode .formbox .error{color:#ffd0c7}
+.about-mode main.page{background-image:linear-gradient(rgba(9,44,35,.56),rgba(9,44,35,.56)),url("assets/bindura-about-background.jpg");background-position:center,center 48%;background-size:cover,cover;background-repeat:no-repeat,no-repeat}
+.about-mode main.page .intro h1,.about-mode main.page .intro p{color:#fff}
+.about-mode main.page .intro .eyebrow{color:var(--gold)}
+.about-mode main.page .card{background:rgba(255,255,255,.94)}
+.about-mode main.page .band{background:rgba(233,237,223,.94)}
+@media(max-width:700px){.guide-payment-card{grid-template-columns:1fr}.guide-payment-card .guide-card-heading,.guide-payment-card .guide-step-details,.guide-payment-visual{grid-column:1;grid-row:auto}.guide-payment-visual{min-height:0;margin-top:18px}}
+@media(max-width:850px){.language-switch{margin-left:0}.glance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.guide-steps{grid-template-columns:1fr;gap:16px}}
+@media(max-width:480px){.market-glance{padding:20px}.glance-grid{grid-template-columns:1fr}}
+.welcome{
+background-color:var(--green);
+background-image:linear-gradient(90deg,rgba(9,44,35,.65) 0%,rgba(9,44,35,.45) 55%,rgba(9,44,35,.28) 100%),url("assets/bindura-market.jpg");
+background-position:center,center 48%;
+background-size:cover,cover;
+background-repeat:no-repeat,no-repeat;
+}
+@media(max-width:850px){
+.welcome{background-image:linear-gradient(rgba(9,44,35,.50),rgba(9,44,35,.50)),url("assets/bindura-market.jpg");background-position:center,center 48%}
+}
+@media(max-width:600px){
+.walkin-fields{grid-template-columns:1fr}
+nav{padding:16px 18px}
+.wrap{padding:32px 18px}
+.welcome .wrap{padding:40px 18px}
+.intro h1{font-size:36px}
+.card{padding:20px}
+.formbox{padding:22px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{padding:16px}
+.stat strong{font-size:24px}
+.table-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.stall{min-height:44px}
+.toolbar label{min-width:0;width:100%}
+.toolbar input{min-width:0}
+.toolbar button,.section-head>button{width:100%}
+.actions .btn{flex:1 1 140px}
+button,.btn{min-height:44px}
+.text-btn{padding:8px 0}
+.queue-item{align-items:flex-start;flex-direction:column}
+.queue-actions{width:100%;min-width:0}
+.reject-form textarea{min-height:100px}
+.receipt{padding:18px;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+.stats{grid-template-columns:1fr}
+.table-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@page{margin:18mm}
+@media print{
+body *{visibility:hidden!important}
+.printable-receipt.print-active,.printable-receipt.print-active *{visibility:visible!important}
+.printable-receipt.print-active{position:absolute;left:0;top:0;width:100%;margin:0;background:white}
+}
+</style>
+</head>
+<body>
+<div class="notice">FRONTEND PREVIEW · Actions and payment statuses are stored only in this browser; no money is collected.</div>
+<header><nav><a class="brand" href="#home"><span class="brand-mark">B</span>Bindura<span style="font-weight:400">Market Place</span></a><label class="language-switch"><span>Language</span><select id="language-select" aria-label="Select language"><option value="en">English</option><option value="sn">ChiShona</option></select></label><button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu</button><div class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#register-guide">How to register</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bindura%20Market%2C%20Bindura%2C%20Zimbabwe" target="_blank" rel="noopener noreferrer">Get directions</a><a class="btn" href="#login" id="account-link">Log in</a></div></nav></header>
+<main id="app" class="page"></main>
+<footer><div><span>Bindura Market Place · Clothes, shoes & a place to grow.</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bindura%20Market%2C%20Bindura%2C%20Zimbabwe" target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a><a href="#about">About the market</a></div></footer>
+<script>
+"use strict";
+const app=document.getElementById("app");
+const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(n)||0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const storageKey="canopy-demo";
+const save=()=>localStorage.setItem(storageKey,JSON.stringify(state));
+const dateAfterDays=(days)=>{let d=new Date();d.setDate(d.getDate()+days);return d.toISOString()};
+let state=get(storageKey,null);
+if(!state||!Array.isArray(state.vendors))state={frontendVersion:3,vendors:[{id:"v1",name:"Amara Mensah",business:"Amara Apparel",email:"amara@example.com",category:"Clothes",table:"A1",tableStatus:"taken",paid:true,rentDueAt:dateAfterDays(7)},{id:"v2",name:"Daniel Okoro",business:"Sole Studio",email:"daniel@example.com",category:"Shoes",table:"A2",tableStatus:"taken",paid:false,rentDueAt:dateAfterDays(-1)},{id:"v3",name:"Grace Banda",business:"Everyday Threads",email:"grace@example.com",category:"Clothes",table:"B1",tableStatus:"pending",paid:true,rentDueAt:dateAfterDays(7)}],payments:[{vendor:"v1",table:"A1",amount:20,status:"paid",date:new Date().toISOString(),ref:"BMP-2026-001"},{vendor:"v3",table:"B1",amount:20,status:"paid",date:new Date().toISOString(),ref:"BMP-2026-002"}]};
+let stateVersion=Number(state.frontendVersion)||0;
+if(stateVersion<2){state.vendors.forEach(v=>{v.paid=false;v.tableStatus="taken"});state.payments=[];state.frontendVersion=2;stateVersion=2}
+if(stateVersion<3){state.vendors.forEach(v=>{if(!v.rentDueAt)v.rentDueAt=dateAfterDays(v.paid?7:-1)});state.frontendVersion=3;save()}
+if(!Array.isArray(state.payments))state.payments=[];
+state.vendors.forEach(v=>{if(!v.tableStatus)v.tableStatus="taken"});
+let session=null,selected="A3";
+const weeklyRent=20;
+const weekStart=()=>{let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+const receivedThisWeek=()=>state.payments.filter(p=>p.status==="paid"&&new Date(p.date)>=weekStart()).reduce((sum,p)=>sum+Number(p.amount||0),0);
+const formatDate=value=>{let d=new Date(value);return Number.isNaN(d.getTime())?"Not set":d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})};
+const rentStatus=v=>{let due=new Date(v.rentDueAt);if(Number.isNaN(due.getTime()))return v.paid?{label:"Paid",className:""}:{label:"Not yet paid",className:"unpaid"};due.setHours(0,0,0,0);let today=new Date();today.setHours(0,0,0,0);if(due<today)return{label:"Overdue",className:"due"};if(due.getTime()===today.getTime())return{label:"Due today",className:"due"};return v.paid?{label:"Paid",className:""}:{label:"Not yet paid",className:"unpaid"}};
+const current=()=>state.vendors.find(v=>v.id===session?.id);
+const link=(href,label,cls="btn")=>'<a class="'+cls+'" href="#'+href+'">'+label+'</a>';
+const printReceipt=button=>{const receipt=button.closest(".printable-receipt");if(!receipt)return;document.querySelectorAll(".printable-receipt").forEach(r=>r.classList.remove("print-active"));receipt.classList.add("print-active");try{window.print()}finally{receipt.classList.remove("print-active")}};
+const intro=(eyebrow,title,body)=>'<div class="intro"><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p class="lead">'+body+'</p></div>';
+const shell=(body)=>'<div class="wrap">'+body+'</div>';
+function route(){
+let p=location.hash.slice(1)||"home";
+document.body.classList.toggle("staff-mode",p==="staff-login"||p==="office");
+document.body.classList.toggle("staff-login-mode",p==="staff-login");
+document.body.classList.toggle("auth-mode",p==="login"||p==="staff-login");
+document.body.classList.toggle("about-mode",p==="about"||p==="market-info");
+document.title=({home:"Welcome",about:"About","market-info":"About",tables:"Find a table",login:"Vendor sign in","staff-login":"Staff sign in",register:"Register","register-guide":"How to register","payment-guide":"How to register",dashboard:"Vendor dashboard",office:"Staff dashboard",pay:"Make a payment"}[p]||"Vendor guide")+" | Bindura Market Place";
+document.getElementById("navlinks").classList.remove("open");
+document.getElementById("menu").setAttribute("aria-expanded","false");
+document.querySelectorAll(".navlinks a").forEach(a=>{a.removeAttribute("aria-current");if(a.hash==="#"+p)a.setAttribute("aria-current","page")});
+const accountLink=document.getElementById("account-link");
+accountLink.classList.toggle("hide",p==="staff-login");
+accountLink.textContent=session?(session.role==="office"?"Staff dashboard":"My dashboard"):"Vendor log in";
+accountLink.href=session?(session.role==="office"?"#office":"#dashboard"):"#login";
+if(p==="home"){app.innerHTML='<section class="welcome"><div class="wrap"><div><h1>More time selling.<br><em>Less time queuing.</em></h1><p class="lead">A covered home for clothes and shoe traders. Find your table, manage your space and keep track of your weekly table rent.</p><div class="actions">'+link("register","Get started","btn gold")+link("tables","Explore the tables","btn light")+'</div><div class="small">Clothes & shoes only · Numbered trading tables</div></div><div class="plan"><div class="plan-top"><div><strong>A place for your business</strong><p class="small">Covered market · Table directory</p></div><span class="badge">BINDURA</span></div><div class="roof">UNDER ONE CANOPY</div><div class="mini-grid">'+Array.from({length:24},(_,i)=>'<span>'+("ABCD"[Math.floor(i/6)])+(i%6+1)+'</span>').join("")+'</div><div class="plan-bottom"><span>Organised rows. Clear table numbers.</span><span>A1–D100</span></div></div></div></section><div class="strip"><div><span>01 / Choose a numbered table</span><span>02 / Register your business</span><span>03 / Review payment status</span></div></div>'+shell('<section class="market-glance"><div class="section-head"><div><div class="eyebrow">Market at a glance</div><h2>Key details for your visit.</h2></div></div><div class="glance-grid"><article class="glance-card"><span class="glance-card-label">Weekly rent</span><strong>$20</strong><p>Per table, each week</p></article><article class="glance-card"><span class="glance-card-label">Market hours</span><strong>Mon–Sat</strong><p>8:00 AM–4:00 PM</p></article><article class="glance-card"><span class="glance-card-label">Table directory</span><strong>400 tables</strong><p>Numbered across rows A–D</p></article><article class="glance-card"><span class="glance-card-label">Plan your visit</span><strong>Rules &amp; directions</strong><div class="glance-links"><a href="#about">Market rules</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bindura%20Market%2C%20Bindura%2C%20Zimbabwe" target="_blank" rel="noopener noreferrer">Get directions</a></div></article></div></section><div class="section-head"><div><div class="eyebrow">Made for market days</div><h2>Your business, without the extra trip.</h2></div></div><div class="cards">'+[['01','Find your space','Explore rows A–D, with 100 tables in each row. Every trader gets a clear table reference.','tables','Browse tables'],['02','Get ready to trade','Request an available table; staff confirms it after reviewing payment.','register-guide','Registration guide'],['03','Keep track of payments','Pay $20 weekly rent and track your payment status.','payment-guide','Payment guide']].map(c=>'<article class="card"><div class="number">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><a href="#'+c[3]+'">'+c[4]+'</a></article>').join("")+'</div><div class="band"><div><h3>Ready to find a table?</h3><p>Browse available tables and send a request for staff review.</p></div>'+link("tables","Browse tables")+'</div>');}
+else if(p==="about"||p==="market-info")app.innerHTML=shell(
+intro("About Bindura Market Place","Many independent traders.<br>One shared home.","A simple digital companion for a physical, covered clothes and shoe market.")+
+'<div class="two"><article class="card"><h3>A real market, organised digitally</h3><p>Traders sell clothing and footwear from numbered tables under a large shared canopy. This portal helps them manage their table fees without repeatedly visiting the office.</p><p>This is a vendor administration portal, not an online product shop. It does not include product checkout or delivery.</p></article><article class="card"><h3>Every table has an address</h3><p>Rows use letters and tables use numbers: A1–A100, B1–B100, and so on. The directory includes rows A, B, C and D, with 400 tables in total.</p><p>Office staff can search vendors by business, name or table and review payment status. All records are sample data stored on your browser only.</p></article></div><div class="band"><div><h3>Ready to find your table?</h3><p>Start with the directory and choose an available space.</p></div>'+link("tables","View the directory")+'</div>'+
+'<div class="two" style="margin-top:24px"><section class="card"><div class="eyebrow">Market information</div><h2>Plan your market visit</h2><h3>Opening hours</h3><p><strong>Monday–Saturday</strong><br>8:00 AM–4:00 PM</p><p>Sunday hours have not been confirmed.</p><h3>Office contact</h3><p>Official contact details are not confirmed yet. Please visit the market office during opening hours.</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bindura%20Market%2C%20Bindura%2C%20Zimbabwe" target="_blank" rel="noopener noreferrer">Get directions on Google Maps</a></section><section class="card"><div class="eyebrow">Market rules</div><h2>Rules for vendors and visitors</h2><ol><li>Violence, fighting, threats, and intimidation are not allowed.</li><li>Pay rent by its due date. If payment is late, a three-day grace period is allowed to make the payment.</li><li>Keep your table and trading area clean and hygienic.</li><li>Do not drop litter anywhere in the market; dispose of rubbish properly.</li><li>All vendors, customers, and visitors must leave the market by 6:00 PM. No one may remain in the market after 6:00 PM.</li></ol></section></div>'+
+'<section class="card" style="margin-top:24px"><div class="eyebrow">Additional suggestions</div><h2>Good market practice</h2><p class="hint">These additional suggestions are not confirmed official rules. Check with market staff before treating them as policy.</p><ol><li>Use only the table assigned to your business; ask the office before changing or sharing it.</li><li>Keep walkways, entrances, and exits clear.</li><li>Treat customers and neighbouring traders respectfully, and follow reasonable instructions from market staff.</li><li>Keep payment receipts and contact the office if a payment or table record looks incorrect.</li></ol></section>'+
+'<section class="card" style="margin-top:24px"><div class="eyebrow">Frequently asked questions</div><h2>Quick answers</h2><h3>How do I request a table?</h3><p>Create a vendor account, choose an available table, and submit your request. Staff review requests before confirming a table.</p><h3>How long is the rent grace period?</h3><p>If rent is late, you have three days after the due date to pay. Ask the market office about what to do if you need more time.</p><h3>When must everyone leave the market?</h3><p>Vendors, customers, and visitors must leave by 6:00 PM.</p><h3>Can I pay my rent on this website now?</h3><p>No. The payment screen is a frontend preview and does not contact EcoCash or collect money.</p><h3>Where can I get help?</h3><p>Visit the market office during the stated opening hours. Official contact details are not available yet.</p></section>'
+);
+else if(p==="register-guide"||p==="payment-guide")app.innerHTML=shell(
+intro("Vendor guide","Start trading with<br>five clear steps.","Follow this organized guide from choosing a table through rent payment and receipt tracking.")+
+'<div class="guide-steps">'+
+'<article class="card guide-card"><div class="guide-card-heading"><div class="number">01</div><h3>Find an available table</h3></div><div class="guide-step-details"><p>Open the table directory, choose a market row (A, B, C, or D), then search for a table number. Green means available, gold means taken, and blue means awaiting staff verification.</p><p>Select a green table to see its details. Choose its request link to carry that table into registration. If you open registration without selecting a table first, choose an available one on the form.</p>'+link("tables","Step 1: Open the table directory","btn outline")+'</div></article>'+
+'<article class="card guide-card"><div class="guide-card-heading"><div class="number">02</div><h3>Create your vendor account</h3></div><div class="guide-step-details"><p>Enter your name, business name, email address, and a password of at least eight characters. Choose your business category and the available table you want to request.</p><p>Check the details, then select <strong>Create account</strong>. Your vendor dashboard will open and show the request as awaiting staff verification.</p><p>This is a frontend preview. Your registration details stay in this browser; the password is not saved or verified. Use fictional details and do not reuse an important password.</p>'+link("register","Step 2: Create an account","btn gold")+'</div></article>'+
+'<article class="card guide-card guide-payment-card"><div class="guide-card-heading"><div class="number">03</div><h3>Review and preview rent payment</h3></div><div class="guide-step-details"><p>Weekly rent shown in the app is $20. From your dashboard, select <strong>Pay this week’s rent</strong>, or <strong>Pay overdue rent</strong> if the rent is late.</p><p>Review the amount and due date. For this preview, enter a fictional EcoCash number only; do not enter an EcoCash PIN or real phone number. Select <strong>Preview payment confirmation</strong>, then check the receipt and next due date.</p><p>The preview does not contact EcoCash or transfer money. It only changes the payment status in this browser.</p>'+link("login","Step 3: Open vendor sign in","btn outline")+'</div><div class="guide-payment-visual"><img class="guide-payment-image" src="assets/rent-payment-guide.png" alt="Phone showing a market rent payment screen with EcoCash options"></div></article>'+
+'<article class="card guide-card"><div class="guide-card-heading"><div class="number">04</div><h3>Wait for staff review</h3></div><div class="guide-step-details"><p>A payment preview does not immediately make the table Taken. The request stays awaiting verification until authorized staff review it and mark it Taken.</p><p>If staff decline a request, the decision and reason will appear on your dashboard. In the live app, the backend must verify staff roles and record the decision.</p></div></article>'+
+'<article class="card guide-card"><div class="guide-card-heading"><div class="number">05</div><h3>Track rent and keep your receipt</h3></div><div class="guide-step-details"><p>Check your dashboard for the rent due date and status. Market rules allow three days after the due date to make a late payment. Contact the market office if you need help beyond that period.</p><p>Open Payment history to review preview records. Choose <strong>Print / Save as PDF</strong> on a receipt, then select a printer or Save as PDF in your browser’s print dialog.</p></div></article>'+
+'</div>');
+else if(p==="tables")renderTables();
+else if(p==="register")renderRegister();
+else if(p==="login")renderLogin();
+else if(p==="staff-login")renderStaffLogin();
+else if(p==="dashboard"){if(session?.role!=="vendor"||!current()){location.hash=session?.role==="office"?"office":"login";return}renderDashboard();}
+else if(p==="office"){if(session?.role!=="office"){location.hash="staff-login";return}renderOffice();}
+else if(p==="pay"){if(session?.role!=="vendor"||!current()){location.hash="login";return}renderPay();}
+else app.innerHTML=shell(intro("Page not found","Let’s get you back.","This page does not exist.")+link("home","Back to home"));
+window.scrollTo(0,0)}
+function renderTables(row=""){
+const tableList=row?'<div class="table-grid">'+Array.from({length:100},(_,i)=>{let t=row+(i+1),v=state.vendors.find(v=>v.table===t&&v.tableStatus!=="rejected"),status=v?(v.tableStatus==="pending"?"awaiting verification":"taken"):"available";return '<button class="stall '+(v?(v.tableStatus==="pending"?"pending":"occupied"):"")+'" data-table="'+t+'" aria-label="Table '+t+', '+status+'" '+(v?'disabled':'')+'>'+t+'</button>'}).join("")+'</div><p id="table-search-status" class="small" role="status" aria-live="polite">100 tables shown in row '+row+'.</p><div id="table-detail" class="band" aria-live="polite"><p>Select an available table above to see details.</p></div>':'<p class="hint">Choose a market row to see its available, taken, and pending tables.</p>';
+app.innerHTML=shell(intro("The table directory","Find your place<br>under the canopy.","Select a market row to view its numbered tables. This is a logical directory, not a measured floor plan.")+'<div class="toolbar"><label>Market row<select id="row"><option value="" disabled '+(!row?'selected':'')+'>Choose a row</option>'+["A","B","C","D"].map(r=>'<option value="'+r+'" '+(r===row?'selected':'')+'>'+r+'</option>').join("")+'</select></label>'+(row?'<label>Search this row’s table numbers<input id="table-search" type="search" placeholder="e.g. '+row+'24" autocomplete="off"></label><p class="legend">Green: available · Gold: taken · Blue: awaiting verification</p>':'')+'</div>'+tableList);
+document.getElementById("row").onchange=e=>renderTables(e.target.value);
+if(row)document.getElementById("table-search").oninput=e=>{const query=e.target.value.trim().toUpperCase().replace(/\s+/g,""),buttons=Array.from(document.querySelectorAll(".table-grid [data-table]"));let shown=0;selected="";buttons.forEach(b=>{b.classList.remove("selected");b.hidden=query!==""&&!b.dataset.table.toUpperCase().includes(query);if(!b.hidden)shown++});document.getElementById("table-detail").innerHTML='<p>Select an available table from the filtered results above to see details.</p>';document.getElementById("table-search-status").textContent=shown?shown+" table"+(shown===1?"":"s")+" shown in row "+row+".":"No tables match that number in row "+row+"."};
+document.querySelectorAll("[data-table]").forEach(b=>b.onclick=()=>{selected=b.dataset.table;document.querySelectorAll(".stall").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("table-detail").innerHTML='<div><h3>Table '+selected+'</h3><p>Available to request. It becomes Taken after staff verification.</p></div>'+link("register","Request "+selected);});
+}
+function getAvailableTables(){
+const available=[];
+for(const row of "ABCD")for(let number=1;number<=100;number++){
+const table=row+number;
+if(!state.vendors.some(v=>v.table===table&&v.tableStatus!=="rejected"))available.push(table);
+}
+return available;
+}
+function renderRegister(){
+const available=getAvailableTables();
+app.innerHTML=shell('<form id="register-form" class="formbox"><div class="eyebrow">Vendor registration</div><h1>A space of your own.</h1><p>Create an account and request an available table.</p><label>Your name<input name="name" required maxlength="70" autocomplete="off"></label><label>Business name<input name="business" required maxlength="70"></label><label>Email address<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label>Create password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><label>What do you sell?<select name="category"><option value="Clothes">Clothes</option><option value="Shoes">Shoes</option></select></label><label>Choose an available table<select name="table" required>'+available.map(t=>'<option '+(t===selected?'selected':'')+'>'+t+'</option>').join("")+'</select></label><p class="error" id="form-error" role="alert"></p><button class="full" '+(!available.length?'disabled':'')+'>Create account</button><p class="hint">Frontend preview only. Account creation and passwords are not sent to a server. After paying the weekly rent, staff will review your table request.</p><a href="#login">Already registered? Log in</a></form>');
+document.getElementById("register-form").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),v=Object.fromEntries(f);for(const k of ["name","business","email"])v[k]=v[k].trim();if(state.vendors.some(x=>x.email.toLowerCase()===v.email.toLowerCase())){document.getElementById("form-error").textContent="That email is already registered.";return}if(state.vendors.some(x=>x.table===v.table&&x.tableStatus!=="rejected")){document.getElementById("form-error").textContent="That table is no longer available. Choose another.";return}delete v.password;v.id="v"+Date.now();v.paid=false;v.tableStatus="pending";v.requestedAt=new Date().toISOString();v.rentDueAt=v.requestedAt;state.vendors.push(v);save();session={role:"vendor",id:v.id};location.hash="dashboard";};
+}
+function renderLogin(){
+app.innerHTML=shell('<form id="login-form" class="formbox"><div class="eyebrow">Vendor portal</div><h1>Welcome back.</h1><p>Sign in to manage your table and weekly rent.</p><label>Email address<input id="email" type="email" value="daniel@example.com" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><div class="hint">Vendor sign-in preview. Authentication will be connected by the backend.</div><p id="login-error" class="error" role="alert"></p><button class="full">Sign in</button><p style="margin-top:20px">New vendor? <a href="#register">Create an account</a></p><p class="small">Office staff? <a href="#staff-login">Sign in to the staff portal</a></p></form>');
+document.getElementById("login-form").onsubmit=e=>{e.preventDefault();let v=state.vendors.find(v=>v.email.toLowerCase()===document.getElementById("email").value.trim().toLowerCase());if(!v){document.getElementById("login-error").textContent="No account found. Register first.";return}session={role:"vendor",id:v.id};location.hash="dashboard"};
+}
+function renderStaffLogin(){
+app.innerHTML=shell('<form id="staff-login-form" class="formbox"><div class="eyebrow">Restricted staff portal</div><h1>Staff sign in.</h1><p>For authorized Bindura Market Place staff.</p><label>Work email<input id="staff-email" type="email" required autocomplete="username"></label><label>Password<input id="staff-password" type="password" required autocomplete="current-password"></label><p id="staff-login-error" class="error" role="alert"></p><div class="hint">Separate staff sign-in preview. The backend must verify staff roles and permissions; hiding this page does not secure it.</div><button class="full">Sign in to staff portal</button><p style="margin-top:20px"><a href="#login">Return to vendor sign in</a></p></form>');
+document.getElementById("staff-login-form").onsubmit=e=>{e.preventDefault();session={role:"office"};location.hash="office"};
+}
+function logout(){const wasStaff=session?.role==="office";session=null;location.hash=wasStaff?"staff-login":"login"}
+function renderDashboard(){
+const v=current(),tableStatus=v.tableStatus==="pending"?"Awaiting staff verification":v.tableStatus==="taken"?"Taken":"Request declined";
+const statusClass=v.tableStatus==="pending"?"pending":v.tableStatus==="taken"?"":"due";
+const rent=rentStatus(v),dueDate=formatDate(v.rentDueAt);
+const history=state.payments.filter(p=>p.vendor===v.id).map(p=>'<div class="receipt printable-receipt"><div class="eyebrow">Frontend preview only</div><strong>'+money(p.amount)+' - '+esc(p.period||"Weekly rent")+'</strong><p>Vendor: '+esc(v.business)+'<br>Table: '+esc(p.table||v.table)+'<br>Reference: '+esc(p.ref)+'<br>Paid: '+esc(new Date(p.date).toLocaleString())+'<br>Method: '+esc(p.method||"EcoCash")+'<br><span class="badge">'+esc(p.status==="paid"?"Paid":"Pending")+'</span></p><button type="button" class="no-print" data-print-receipt>Print / Save as PDF</button></div>').join("");
+const rentAction=v.tableStatus==="rejected"?'<p class="error"><strong>Request declined.</strong> '+esc(v.rejectionReason||"No reason was provided.")+'</p><p>Contact the market office for next steps.</p>':rent.label==="Paid"?'<p class="success">This week is marked paid in the frontend preview. Next payment is due '+dueDate+'.</p>':link("pay",rent.label==="Overdue"?"Pay overdue rent":"Pay this week’s rent","btn gold");
+app.innerHTML=shell('<div class="section-head">'+intro("Vendor dashboard","Hello, "+esc(v.name.split(" ")[0])+".","Check your table request and weekly rent.")+'<button id="logout" class="no-print">Log out</button></div><div class="stats"><div class="stat"><span>Requested table</span><strong>'+esc(v.table)+'</strong></div><div class="stat"><span>Table status</span><strong style="font-size:20px"><span class="badge '+statusClass+'">'+tableStatus+'</span></strong></div><div class="stat"><span>Weekly rent</span><strong>'+money(weeklyRent)+'</strong></div><div class="stat"><span>Next rent due</span><strong style="font-size:20px">'+dueDate+'</strong></div></div><div class="two"><article class="card"><h3>'+esc(v.business)+'</h3><p>'+esc(v.name)+' · '+esc(v.email)+'</p><p>Rent is '+money(weeklyRent)+' per week. A new table request becomes Taken only after staff verifies it.</p><p>Current rent status: <span class="badge '+rent.className+'">'+rent.label+'</span></p>'+rentAction+'</article><article class="card"><h3>Payment history and receipts</h3>'+(history||'<p>No payments recorded yet.</p>')+'</article></div><p class="hint">Frontend preview only. Account access, payment confirmation, and weekly billing will be connected by the backend.</p>');
+document.getElementById("logout").onclick=logout;
+document.querySelectorAll("[data-print-receipt]").forEach(b=>b.onclick=()=>printReceipt(b));
+}
+function renderPay(){
+const v=current();
+const rent=rentStatus(v);
+if(rent.label==="Paid"){app.innerHTML=shell(intro("Rent status","This week is marked paid.","Your next weekly payment is due "+formatDate(v.rentDueAt)+".")+link("dashboard","Return to dashboard"));return}
+app.innerHTML=shell('<div class="two"><div>'+intro("Weekly rent","Keep your table current.","Review the weekly rent amount before continuing.")+'<div class="card"><h3>'+esc(v.business)+'</h3><p>Table: <strong>'+esc(v.table)+'</strong></p><p>Rent period: one week</p><h2>'+money(weeklyRent)+'</h2><p>Rent status: <span class="badge '+rent.className+'">'+rent.label+'</span></p><p>Due date: '+formatDate(v.rentDueAt)+'</p></div></div><form class="card" id="pay-form"><h3>Pay with EcoCash</h3><label>EcoCash number<input id="phone" type="tel" placeholder="077 000 0000" required autocomplete="tel"></label><p class="hint">Frontend preview only. This button will not contact EcoCash or collect money.</p><button class="gold full">Preview payment confirmation</button><a href="#dashboard">Cancel and return</a></form></div>');
+document.getElementById("pay-form").onsubmit=e=>{
+e.preventDefault();
+const paidAt=new Date(),p={vendor:v.id,table:v.table,ref:"BMP-"+Date.now(),date:paidAt.toISOString(),amount:weeklyRent,period:"Weekly rent",method:"EcoCash",status:"paid"};
+v.paid=true;v.rentDueAt=dateAfterDays(7);state.payments.push(p);save();
+app.innerHTML=shell('<div class="success no-print" role="status">Payment preview recorded as paid on this browser. No money was collected.</div><h1 class="no-print" style="font-size:42px">Payment status updated</h1><div class="receipt printable-receipt"><div class="eyebrow">Frontend preview only</div><h3>Weekly table rent</h3><p>Vendor: '+esc(v.business)+'<br>Table: '+esc(v.table)+'<br>Reference: '+esc(p.ref)+'<br>Date: '+esc(new Date(p.date).toLocaleString())+'<br>Method: EcoCash preview<br>Next rent due: '+formatDate(v.rentDueAt)+'</p><h2>'+money(weeklyRent)+'</h2><p>Your rent is marked paid in this preview. Staff still need to verify a new table request.</p><button type="button" class="no-print" data-print-receipt>Print / Save as PDF</button></div><div class="actions no-print">'+link("dashboard","Back to dashboard","btn outline")+'</div>');
+document.querySelectorAll("[data-print-receipt]").forEach(b=>b.onclick=()=>printReceipt(b));
+};
+}
+function renderOffice(){
+const pending=state.vendors.filter(v=>v.tableStatus==="pending"),taken=state.vendors.filter(v=>v.tableStatus==="taken"),unpaid=taken.filter(v=>rentStatus(v).label!=="Paid");
+const eligible=v=>rentStatus(v).label==="Paid";
+const queue=pending.length?pending.map(v=>{const rent=rentStatus(v),canVerify=eligible(v);return '<article class="queue-item"><div><strong>'+esc(v.table)+' · '+esc(v.business)+'</strong><p>'+esc(v.name)+' · '+esc(v.email)+'</p><p>Weekly rent: '+money(weeklyRent)+' · Rent status: <span class="badge '+rent.className+'">'+rent.label+'</span></p></div><div class="queue-actions"><button data-verify="'+esc(v.id)+'" '+(!canVerify?'disabled':'')+'>'+(canVerify?"Verify and mark Taken":"Waiting for payment")+'</button><button type="button" class="text-btn" data-reject="'+esc(v.id)+'">Reject request</button><form id="reject-form-'+esc(v.id)+'" data-reject-form="'+esc(v.id)+'" class="reject-form hide"><label for="reason-'+esc(v.id)+'">Reason for rejection</label><textarea id="reason-'+esc(v.id)+'" maxlength="300" required></textarea><button class="full">Confirm rejection</button></form></div></article>'}).join(""):'<p class="empty card">No table requests are awaiting review.</p>';
+const availableTables=getAvailableTables();
+const tableOptions=availableTables.length?availableTables.map(table=>'<option value="'+table+'">'+table+'</option>').join(""):'<option value="" disabled>No available tables</option>';
+const walkInForm='<section class="card walkin-panel"><div class="eyebrow">In-person registration</div><h2>Add a new vendor</h2><p>Enter the vendor details and assign an available table.</p><form id="walkin-form"><div class="walkin-fields"><label>Vendor name<input name="name" required maxlength="70"></label><label>Business name<input name="business" required maxlength="70"></label><label>Email address<input name="email" type="email" required maxlength="120"></label><label>Category<select name="category"><option value="Clothes">Clothes</option><option value="Shoes">Shoes</option></select></label><label>Assign available table<select name="table" required '+(!availableTables.length?'disabled':'')+'><option value="" disabled selected>Choose a table</option>'+tableOptions+'</select></label></div><label class="walkin-payment-option"><input name="rentPaid" type="checkbox">Record this week\'s '+money(weeklyRent)+' rent as paid in person today</label><p class="hint">Payment records are saved only in this browser preview. This form does not collect money.</p><p id="walkin-feedback" class="error" role="alert"></p><button class="full" '+(!availableTables.length?'disabled':'')+'>Add vendor</button></form></section>';
+app.innerHTML=shell('<div class="section-head">'+intro("Staff office","Market overview","Review table requests, vendor details, and weekly rent status.")+'<button id="logout">Log out</button></div><div class="stats">'+[["Tables taken",taken.length],["Requests awaiting review",pending.filter(eligible).length],["Rent received this week",money(receivedThisWeek())],["Unpaid / overdue",unpaid.length]].map(s=>'<div class="stat"><span>'+s[0]+'</span><strong style="font-size:24px">'+s[1]+'</strong></div>').join("")+'</div><section><div class="section-head"><div><div class="eyebrow">Table verification</div><h2>Requests awaiting review</h2></div></div>'+queue+'</section><section class="band"><div><h3>All tables and vendors</h3><p>Search assignments and weekly rent status.</p></div></section><div class="toolbar"><label>Search vendors<input id="search" placeholder="Name, business, email or table"></label><label>Rent status<select id="status"><option value="all">All vendors</option><option value="paid">Paid</option><option value="unpaid">Unpaid / overdue</option></select></label><label>Table status<select id="table-status"><option value="all">All tables</option><option value="taken">Taken</option><option value="pending">Awaiting verification</option><option value="rejected">Declined</option></select></label><button id="csv">Download vendor list</button></div><div class="scroll"><table><thead><tr><th>Table</th><th>Vendor</th><th>Business</th><th>Email</th><th>Category</th><th>Table status</th><th>Weekly rent</th><th>Rent status</th></tr></thead><tbody id="rows"></tbody></table></div><p class="hint">Frontend preview only. Payment statuses and staff verification are stored in this browser and are not connected to real transactions or accounts.</p><button id="reset" class="text-btn">Reset local preview data</button>');
+app.querySelector(".section-head").insertAdjacentHTML("afterend",walkInForm);
+const filtered=()=>state.vendors.filter(v=>{let q=document.getElementById("search").value.toLowerCase(),rent=document.getElementById("status").value,tableStatus=document.getElementById("table-status").value;return(v.name+" "+v.business+" "+v.email+" "+v.table).toLowerCase().includes(q)&&(rent==="all"||(rent==="paid")===eligible(v))&&(tableStatus==="all"||tableStatus===v.tableStatus)});
+const draw=()=>{let vs=filtered();document.getElementById("rows").innerHTML=vs.length?vs.map(v=>{const rent=rentStatus(v);return '<tr><td><strong>'+esc(v.table)+'</strong></td><td>'+esc(v.name)+'</td><td>'+esc(v.business)+'</td><td>'+esc(v.email)+'</td><td>'+esc(v.category)+'</td><td><span class="badge '+(v.tableStatus==="pending"?"pending":"")+'">'+(v.tableStatus==="pending"?"Awaiting verification":v.tableStatus==="taken"?"Taken":"Declined")+'</span></td><td>'+money(weeklyRent)+'</td><td><span class="badge '+rent.className+'">'+rent.label+'</span></td></tr>'}).join(""):'<tr><td colspan="8" class="empty">No matching vendors found.</td></tr>'};
+document.getElementById("search").oninput=draw;document.getElementById("status").onchange=draw;document.getElementById("table-status").onchange=draw;draw();
+document.getElementById("walkin-form").onsubmit=e=>{
+e.preventDefault();
+const form=e.currentTarget,feedback=document.getElementById("walkin-feedback");
+const name=form.elements.name.value.trim(),business=form.elements.business.value.trim(),email=form.elements.email.value.trim(),table=form.elements.table.value;
+if(state.vendors.some(v=>v.email.toLowerCase()===email.toLowerCase())){feedback.textContent="That email is already registered.";return}
+if(!getAvailableTables().includes(table)){feedback.textContent="That table is no longer available. Choose another.";return}
+const now=new Date(),paid=form.elements.rentPaid.checked,vendor={id:"v"+now.getTime(),name,business,email,category:form.elements.category.value,table,tableStatus:"taken",paid,rentDueAt:dateAfterDays(paid?7:0)};
+state.vendors.push(vendor);
+if(paid)state.payments.push({vendor:vendor.id,table,ref:"BMP-"+now.getTime(),date:now.toISOString(),amount:weeklyRent,period:"Weekly rent",method:"In-person",status:"paid"});
+save();
+renderOffice();
+const result=document.getElementById("walkin-feedback");
+result.className="success";
+result.textContent=paid?"Vendor added to table "+table+". This week's rent was recorded as paid in person in this browser preview.":"Vendor added to table "+table+". Weekly rent remains unpaid.";
+};
+document.querySelectorAll("[data-verify]").forEach(b=>b.onclick=()=>{let v=state.vendors.find(v=>v.id===b.dataset.verify);if(v&&eligible(v)&&v.tableStatus==="pending"){v.tableStatus="taken";save();renderOffice()}});
+document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>{const form=document.getElementById("reject-form-"+b.dataset.reject);if(form){form.classList.remove("hide");form.querySelector("textarea").focus()}});
+document.querySelectorAll("[data-reject-form]").forEach(form=>form.onsubmit=e=>{e.preventDefault();const v=state.vendors.find(v=>v.id===form.dataset.rejectForm),input=form.querySelector("textarea"),reason=input.value.trim();input.setCustomValidity(reason?"":"Please provide a reason.");if(!reason){input.reportValidity();return}if(!v||v.tableStatus!=="pending"){renderOffice();return}v.tableStatus="rejected";v.rejectionReason=reason;v.rejectedAt=new Date().toISOString();save();renderOffice()});
+document.getElementById("logout").onclick=logout;
+document.getElementById("reset").onclick=()=>{if(confirm("Delete all local preview registrations and payment records from this browser?")){localStorage.removeItem(storageKey);location.reload()}};
+document.getElementById("csv").onclick=()=>{const cell=s=>'"'+String(/^[=+@\-\t\r]/.test(String(s))?"'"+s:s).replace(/"/g,'""')+'"';let rows=[["Table","Vendor","Business","Email","Category","Table status","Weekly rent","Rent status"],...filtered().map(v=>[v.table,v.name,v.business,v.email,v.category,v.tableStatus==="taken"?"Taken":v.tableStatus==="pending"?"Awaiting verification":"Declined",weeklyRent,rentStatus(v).label])];let blob=new Blob([rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="bindura-market-vendors.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+}
+document.getElementById("menu").onclick=()=>{let open=document.getElementById("navlinks").classList.toggle("open");document.getElementById("menu").setAttribute("aria-expanded",String(open))};
+window.addEventListener("hashchange",route);
+window.addEventListener("storage",e=>{if(e.key==="canopy-demo"){const updated=get("canopy-demo",null);if(updated&&Array.isArray(updated.vendors)){state=updated;route()}}});
+route();
+</script>
+<script>
+const englishToShona={
+"FRONTEND PREVIEW · Actions and payment statuses are stored only in this browser; no money is collected.":"MUENZANISO WEPAINDANETI · Zviito nemamiriro ekubhadhara zvinochengetwa mubrowser rino chete; hapana mari iri kutambirwa.",
+"Language":"Mutauro",
+"Select language":"Sarudza mutauro",
+"Menu":"Menyu",
+"Home":"Kumba",
+"About":"Nezvedu",
+"How to register":"Maitiro ekunyoresa",
+"Get directions":"Tsvaga nzira",
+"Get directions on Google Maps":"Tsvaga nzira paGoogle Maps",
+"Log in":"Pinda muakaundi",
+"Vendor log in":"Kupinda kwemutengesi",
+"My dashboard":"Peji rangu",
+"Staff dashboard":"Peji revashandi",
+"About the market":"Nezvemusika",
+"Bindura Market Place · Clothes, shoes & a place to grow.":"Bindura Market Place · Hembe, shangu nenzvimbo yekusimudzira bhizinesi.",
+"More time selling.":"Wedzera nguva yekutengesa.",
+"Less time queuing.":"Deredza nguva yekumira pamutsetse.",
+"A covered home for clothes and shoe traders. Find your table, manage your space and keep track of your weekly table rent.":"Musika wakafukidzwa wevatengesi vehembe neshangu. Tsvaga tafura yako, gadzirisa nzvimbo yako, uye tevera rendi yevhiki nevhiki.",
+"Get started":"Tanga",
+"Explore the tables":"Ongorora matafura",
+"Clothes & shoes only · Numbered trading tables":"Hembe neshangu chete · Matafura ekutengesera ane nhamba",
+"A place for your business":"Nzvimbo yebhizinesi rako",
+"Covered market · Table directory":"Musika wakafukidzwa · Rondedzero yematafura",
+"UNDER ONE CANOPY":"PASI PEDENGA RIMWE",
+"Organised rows. Clear table numbers.":"Mitsetse yakarongeka. Nhamba dzematafura dzakajeka.",
+"01 / Choose a numbered table":"01 / Sarudza tafura ine nhamba",
+"02 / Register your business":"02 / Nyoresa bhizinesi rako",
+"03 / Review payment status":"03 / Tarisa mamiriro ekubhadhara",
+"Market at a glance":"Musika muchidimbu",
+"Key details for your visit.":"Zvakakosha pakushanya kwako.",
+"Weekly rent":"Rendi yevhiki nevhiki",
+"Per table, each week":"Patafura imwe, vhiki rega rega",
+"Market hours":"Nguva dzekuvhura kwemusika",
+"Mon–Sat":"Muvhuro–Mugovera",
+"Table directory":"Rondedzero yematafura",
+"400 tables":"Matafura 400",
+"Numbered across rows A–D":"Ane nhamba mumitsara A–D",
+"Plan your visit":"Ronga kushanya kwako",
+"Rules & directions":"Mitemo nenzira",
+"Market rules":"Mitemo yemusika",
+"Made for market days":"Yakagadzirirwa mazuva emusika",
+"Your business, without the extra trip.":"Bhizinesi rako, pasina rwendo rusingadiwi.",
+"Find your space":"Tsvaga nzvimbo yako yekutengesera",
+"Explore rows A–D, with 100 tables in each row. Every trader gets a clear table reference.":"Ongorora mitsetse A–D, ine matafura 100 pamutsetse. Tafura yega yega ine nhamba yakajeka.",
+"Browse tables":"Ona matafura",
+"Get ready to trade":"Gadzirira kutengesa",
+"Request an available table; staff confirms it after reviewing payment.":"Kumbira tafura iripo; vashandi vanozoisimbisa mushure mekuongorora muripo.",
+"Registration guide":"Nhungamiro yekunyoresa",
+"Keep track of payments":"Tevera mari dzawakabhadhara",
+"Pay $20 weekly rent and track your payment status.":"Bhadhara rendi yevhiki nevhiki ye$20 uye utevere mamiriro ayo.",
+"Payment guide":"Nhungamiro yekubhadhara",
+"Phone showing a market rent payment screen with EcoCash options":"Foni inoratidza peji rekubhadhara rendi yemusika uchishandisa EcoCash.",
+"Ready to find a table?":"Wagadzirira kutsvaga tafura here?",
+"Browse available tables and send a request for staff review.":"Ongorora matafura aripo uye tumira chikumbiro kuti chiongororwe nevashandi.",
+"About Bindura Market Place":"Nezve Bindura Market Place",
+"Many independent traders.":"Vatengesi vakazvimirira vakawanda.",
+"One shared home.":"Nzvimbo imwe chete yatinogovana.",
+"A simple digital companion for a physical, covered clothes and shoe market.":"Chishandiso chedhijitari chinobatsira musika chaiwo wakafukidzwa wehembe neshangu.",
+"A real market, organised digitally":"Musika chaiwo, wakarongeka nedhijitari",
+"Traders sell clothing and footwear from numbered tables under a large shared canopy. This portal helps them manage their table fees without repeatedly visiting the office.":"Vatengesi vanotengesa hembe neshangu pamatafura ane nhamba pasi pedenga guru rakafukidza musika. Nzvimbo ino inobatsira kutarisira mari yematafura pasina kugara vachienda kuhofisi.",
+"This is a vendor administration portal, not an online product shop. It does not include product checkout or delivery.":"Iyi inzvimbo yekutarisira vatengesi, haisi chitoro chekutenga zvinhu paindaneti. Hapana kubhadhara zvinhu kana kuendeswa kwazvo.",
+"Every table has an address":"Tafura yega yega ine nhamba yayo",
+"Rows use letters and tables use numbers: A1–A100, B1–B100, and so on. The directory includes rows A, B, C and D, with 400 tables in total.":"Mitsetse inoshandisa mavara uye matafura anoshandisa nhamba: A1–A100, B1–B100, zvichingodaro. Rondedzero ine mitsetse A, B, C naD, uye matafura 400 pamwe chete.",
+"Office staff can search vendors by business, name or table and review payment status. All records are sample data stored on your browser only.":"Vashandi vehofisi vanogona kutsvaga mutengesi nezita rebhizinesi, zita remunhu kana nhamba yetafura, uye kutarisa mamiriro ekubhadhara. Zvinyorwa zvose zvemuenzaniso zvinochengetwa mubrowser rino chete.",
+"Ready to find your table?":"Wagadzirira kutsvaga tafura yako here?",
+"Start with the directory and choose an available space.":"Tanga nerondedzero uye sarudza nzvimbo iripo.",
+"View the directory":"Ona rondedzero yematafura",
+"Market information":"Ruzivo rwemusika",
+"Plan your market visit":"Ronga kushanya kwako kumusika",
+"Opening hours":"Nguva dzekuvhura",
+"Monday–Saturday":"Muvhuro kusvika Mugovera",
+"Sunday hours have not been confirmed.":"Nguva dzeSvondo hadzisati dzasimbiswa.",
+"Office contact":"Kubata hofisi",
+"Official contact details are not confirmed yet. Please visit the market office during opening hours.":"Mashoko epamutemo ekubata hofisi haasati asimbiswa. Shanyira hofisi yemusika panguva dzekuvhura.",
+"Rules for vendors and visitors":"Mitemo yevatengesi nevashanyi",
+"Violence, fighting, threats, and intimidation are not allowed.":"Mhirizhonga, kurwa, kutyisidzira kana kutyisidzira vamwe hazvitenderwi.",
+"Pay rent by its due date. If payment is late, a three-day grace period is allowed to make the payment.":"Bhadhara rendi zuva rayo risati rasvika. Kana wanonoka, une mazuva matatu ekuwedzera ekubhadhara.",
+"Keep your table and trading area clean and hygienic.":"Chengeta tafura yako nenzvimbo yekutengesera zvakachena uye zvine hutsanana.",
+"Do not drop litter anywhere in the market; dispose of rubbish properly.":"Usarase marara chero kupi pamusika; rasa marara munzvimbo dzakatarwa.",
+"All vendors, customers, and visitors must leave the market by 6:00 PM. No one may remain in the market after 6:00 PM.":"Vatengesi, vatengi nevashanyi vose vanofanira kubva pamusika na6:00 PM. Hapana munhu anofanira kusara pamusika mushure menguva iyi.",
+"Additional suggestions":"Mamwe mazano",
+"Good market practice":"Maitiro akanaka pamusika",
+"These additional suggestions are not confirmed official rules. Check with market staff before treating them as policy.":"Mazano aya haasati ari mitemo yepamutemo yakasimbiswa. Bvunza vashandi vemusika usati waatora semutemo.",
+"Use only the table assigned to your business; ask the office before changing or sharing it.":"Shandisa tafura yakapihwa bhizinesi rako chete; bvunza hofisi usati waichinja kana kuigovana nemumwe.",
+"Keep walkways, entrances, and exits clear.":"Chengeta nzira, mikova yekupinda neyokubuda zvisina zvinovhara.",
+"Treat customers and neighbouring traders respectfully, and follow reasonable instructions from market staff.":"Remekedza vatengi nevatengesi vari pedyo newe, uye tevera mirayiridzo ine musoro yevashandi vemusika.",
+"Keep payment receipts and contact the office if a payment or table record looks incorrect.":"Chengeta marisiti ekubhadhara uye zivisa hofisi kana mashoko emuripo kana etafura asina kururama.",
+"Frequently asked questions":"Mibvunzo inowanzo bvunzwa",
+"Quick answers":"Mhinduro pfupi",
+"How do I request a table?":"Ndinokumbira sei tafura?",
+"Create a vendor account, choose an available table, and submit your request. Staff review requests before confirming a table.":"Gadzira akaundi yemutengesi, sarudza tafura iripo, uye tumira chikumbiro chako. Vashandi vanoongorora zvikumbiro vasati vasimbisa tafura.",
+"How long is the rent grace period?":"Nguva yekuwedzera yekubhadhara rendi mazuva mangani?",
+"If rent is late, you have three days after the due date to pay. Ask the market office about what to do if you need more time.":"Kana wanonoka kubhadhara rendi, une mazuva matatu kubva pazuva rekubhadhara. Bvunza hofisi yemusika kana uchida nguva yakawedzerwa.",
+"When must everyone leave the market?":"Munhu wose anofanira kubva pamusika nguvai?",
+"Vendors, customers, and visitors must leave by 6:00 PM.":"Vatengesi, vatengi nevashanyi vanofanira kubva pamusika na6:00 PM.",
+"Can I pay my rent on this website now?":"Ndinogona kubhadhara rendi yangu pawebsite ino here?",
+"No. The payment screen is a frontend preview and does not contact EcoCash or collect money.":"Kwete. Peji rekubhadhara rinongoratidza mashandiro esaiti; haritauri neEcoCash uye haritambiri mari.",
+"Where can I get help?":"Ndingawana rubatsiro kupi?",
+"Visit the market office during the stated opening hours. Official contact details are not available yet.":"Shanyira hofisi yemusika panguva dzekuvhura dzataurwa. Mashoko epamutemo ekubata hofisi haasati avapo.",
+"Vendor guide":"Nhungamiro yevatengesi",
+"Start trading with":"Tanga kutengesa nematanho",
+"five clear steps.":"mashanu akajeka.",
+"Follow this organized guide from choosing a table through rent payment and receipt tracking.":"Tevedzera nhungamiro iyi kubva pakusarudza tafura kusvika pakubhadhara rendi nekuchengetedza risiti.",
+"Find an available table":"Tsvaga tafura iripo",
+"Open the table directory, choose a market row (A, B, C, or D), then search for a table number. Green means available, gold means taken, and blue means awaiting staff verification.":"Vhura rondedzero yematafura, sarudza mutsetse wemusika (A, B, C kana D), wotsvaga nhamba yetafura. Girini inoreva kuti tafura iripo, goridhe inoreva kuti yatorwa, uye bhuruu inoreva kuti yakamirira kusimbiswa nevashandi.",
+"Select a green table to see its details. Choose its request link to carry that table into registration. If you open registration without selecting a table first, choose an available one on the form.":"Sarudza tafura yegirini kuti uone mashoko ayo. Dzvanya pakukumbira tafura kuti uende nayo pafomu rekunyoresa. Kana wavhura kunyoresa usati wasarudza tafura, sarudza iripo pafomu racho.",
+"Step 1: Open the table directory":"Danho 1: Vhura rondedzero yematafura",
+"Create your vendor account":"Gadzira akaundi yako yemutengesi",
+"Enter your name, business name, email address, and a password of at least eight characters. Choose your business category and the available table you want to request.":"Isa zita rako, zita rebhizinesi, email, uye pasiwedhi ine mavara masere kana kupfuura. Sarudza rudzi rwebhizinesi rako netafura iripo yaunoda kukumbira.",
+"Check the details, then select":"Tarisa mashoko acho, wozosarudza",
+"Create account":"Gadzira akaundi",
+"Your vendor dashboard will open and show the request as awaiting staff verification.":"Peji yako yemutengesi ichavhurika uye icharatidza kuti chikumbiro chakamirira kuongororwa nevashandi.",
+". Your vendor dashboard will open and show the request as awaiting staff verification.":". Peji yako yemutengesi ichavhurika uye icharatidza kuti chikumbiro chakamirira kuongororwa nevashandi.",
+"This is a frontend preview. Your registration details stay in this browser; the password is not saved or verified. Use fictional details and do not reuse an important password.":"Iyi ingori preview yesaiti. Mashoko ako ekunyoresa anoramba mubrowser rino; pasiwedhi haina kuchengetwa kana kuongororwa. Shandisa mashoko emuenzaniso uye usashandise pasiwedhi inokosha yaunoshandisa kumwe.",
+"Step 2: Create an account":"Danho 2: Gadzira akaundi",
+"Review and preview rent payment":"Ongorora uye ratidza muenzaniso wekubhadhara rendi",
+"Weekly rent shown in the app is $20. From your dashboard, select":"Rendi yevhiki inoratidzwa paapp i$20. Papeji yako yemutengesi, sarudza",
+"Pay this week’s rent":"Bhadhara rendi yevhiki ino",
+"Pay overdue rent":"Bhadhara rendi yanonoka",
+"if the rent is late.":"kana rendi yanonoka.",
+", or":", kana",
+"Review the amount and due date. For this preview, enter a fictional EcoCash number only; do not enter an EcoCash PIN or real phone number. Select":"Ongorora mari nezuva rekubhadhara. Muenzaniso uyu, isa nhamba yeEcoCash yekufungidzira chete; usaise PIN yeEcoCash kana nhamba yako chaiyo. Sarudza",
+"Preview payment confirmation":"Ratidza simbiso yekubhadhara",
+", then check the receipt and next due date.":", wobva watarisa risiti nezuva rinotevera rekubhadhara.",
+"The preview does not contact EcoCash or transfer money. It only changes the payment status in this browser.":"Preview iyi haibati EcoCash uye haitumiri mari. Inongochinja mamiriro ekubhadhara mubrowser rino.",
+"Step 3: Open vendor sign in":"Danho 3: Vhura kupinda kwemutengesi",
+"Wait for staff review":"Mirira kuongororwa nevashandi",
+"A payment preview does not immediately make the table Taken. The request stays awaiting verification until authorized staff review it and mark it Taken.":"Muenzaniso wekubhadhara hauiti kuti tafura itorwe pakarepo. Chikumbiro chinoramba chakamirira kusimbiswa kusvikira vashandi vane mvumo vachiongorora vochiratidza sechakasimbiswa.",
+"If staff decline a request, the decision and reason will appear on your dashboard. In the live app, the backend must verify staff roles and record the decision.":"Kana vashandi vakaramba chikumbiro, sarudzo nechikonzero zvichaonekwa papeji yako. Paapp chaiyo, backend inofanira kuongorora mvumo yevashandi uye kuchengetedza sarudzo yacho.",
+"Track rent and keep your receipt":"Tevera rendi uye chengeta risiti yako",
+"Check your dashboard for the rent due date and status. Market rules allow three days after the due date to make a late payment. Contact the market office if you need help beyond that period.":"Tarisa papeji yako zuva rekubhadhara rendi nemamiriro ayo. Mitemo yemusika inopa mazuva matatu mushure mezuva rekubhadhara kuti ubhadhare wanonoka. Bata hofisi yemusika kana uchida rubatsiro mushure menguva iyoyo.",
+"Open Payment history to review preview records. Choose":"Vhura nhoroondo yekubhadhara kuti uongorore marekodhi emuenzaniso. Sarudza",
+"Print / Save as PDF":"Prinda / Chengeta sePDF",
+"on a receipt, then select a printer or Save as PDF in your browser’s print dialog.":"parisiti, wozosarudza printa kana kuti Chengeta sePDF pahwindo rekudhinda rebrowser yako.",
+"The table directory":"Matafura emusika",
+"Find your place":"Tsvaga nzvimbo yako",
+"under the canopy.":"pasi pedenga remusika.",
+"Select a market row to view its numbered tables. This is a logical directory, not a measured floor plan.":"Sarudza mutsetse wemusika kuti uone matafura ane nhamba. Iyi rondedzero yakarongeka, haisi mepu chaiyo yenzvimbo.",
+"Market row":"Mutsetse wemusika",
+"Choose a row":"Sarudza mutsetse",
+"Choose a market row to see its available, taken, and pending tables.":"Sarudza mutsetse wemusika kuti uone matafura aripo, akatorwa, uye akamirira kusimbiswa.",
+"Search this row’s table numbers":"Tsvaga nhamba dzematafura emutsetse uyu",
+"Green: available · Gold: taken · Blue: awaiting verification":"Girini: iripo · Goridhe: yatorwa · Bhuruu: yakamirira kusimbiswa",
+"Select an available table above to see details.":"Sarudza tafura iripo iri pamusoro kuti uone mashoko ayo.",
+"Select an available table from the filtered results above to see details.":"Sarudza tafura iripo kubva pane zvawanikwa pamusoro kuti uone mashoko ayo.",
+"Available to request. It becomes Taken after staff verification.":"Inogona kukumbirwa. Inotorwa mushure mekusimbiswa nevashandi.",
+"Vendor registration":"Kunyoresa mutengesi",
+"A space of your own.":"Nzvimbo yako wega.",
+"Create an account and request an available table.":"Gadzira akaundi uye ukumbire tafura iripo.",
+"Your name":"Zita rako",
+"Business name":"Zita rebhizinesi",
+"Email address":"Kero yeemail",
+"Create password":"Gadzira pasiwedhi",
+"What do you sell?":"Unotengesa chii?",
+"Clothes":"Hembe",
+"Shoes":"Shangu",
+"Choose an available table":"Sarudza tafura iripo",
+"Frontend preview only. Account creation and passwords are not sent to a server. After paying the weekly rent, staff will review your table request.":"Preview yesaiti chete. Kugadzira akaundi nemapassword hazvitumirwi kuseva. Mushure mekubhadhara rendi yevhiki, vashandi vachaongorora chikumbiro chako chetafura.",
+"Already registered? Log in":"Wakatonyoresa here? Pinda",
+"That email is already registered.":"Email iyoyo yakatonyoreswa.",
+"That table is no longer available. Choose another.":"Tafura iyoyo haichawanikwi. Sarudza imwe.",
+"Vendor portal":"Nzvimbo yemutengesi",
+"Welcome back.":"Tinokugamuchirai zvakare.",
+"Sign in to manage your table and weekly rent.":"Pinda kuti utarisire tafura yako nerendi yevhiki.",
+"Password":"Pasiwedhi",
+"Vendor sign-in preview. Authentication will be connected by the backend.":"Muenzaniso wekupinda kwemutengesi. Backend ndiyo ichabatanidza kusimbiswa kweakaundi.",
+"Sign in":"Pinda",
+"New vendor?":"Mutengesi mutsva here?",
+"Create an account":"Gadzira akaundi itsva",
+"Office staff?":"Mushandi wehofisi here?",
+"Sign in to the staff portal":"Pinda munzvimbo yevashandi",
+"No account found. Register first.":"Hapana akaundi yawanikwa. Tanga wanyoresa.",
+"Vendor dashboard":"Peji yemutengesi",
+"Check your table request and weekly rent.":"Tarisa chikumbiro chetafura yako nerendi yevhiki.",
+"Log out":"Buda",
+"Requested table":"Tafura yakakumbirwa",
+"Table status":"Mamiriro etafura",
+"Next rent due":"Rendi inotevera inofanira kubhadharwa",
+"Taken":"Yatorwa",
+"Awaiting staff verification":"Yakamirira kusimbiswa nevashandi",
+"Request declined":"Chikumbiro charambwa",
+"Rent is":"Rendi i",
+"per week. A new table request becomes Taken only after staff verifies it.":"pasvondo. Chikumbiro chitsva chetafura chinosimbiswa nevashandi chete.",
+"Current rent status:":"Mamiriro erendi parizvino:",
+"This week is marked paid in the frontend preview. Next payment is due":"Rendi yevhiki ino yaratidzwa seyabhadharwa mupreview. Kubhadhara kunotevera kunofanira kuitwa",
+"Rent status:":"Mamiriro erendi:",
+"Due date:":"Zuva rekubhadhara:",
+"Contact the market office for next steps.":"Bata hofisi yemusika kuti uzive zvekuita zvinotevera.",
+"No reason was provided.":"Hapana chikonzero chakapiwa.",
+"Payment history and receipts":"Nhoroondo yekubhadhara nemarisiti",
+"No payments recorded yet.":"Hapana mari yakarekodhwa parizvino.",
+"Frontend preview only. Account access, payment confirmation, and weekly billing will be connected by the backend.":"Preview yesaiti chete. Kupinda muakaundi, kusimbiswa kwekubhadhara, uye kubhadharisa kwevhiki zvichabatanidzwa nebackend.",
+"Rent status":"Mamiriro erendi",
+"Paid":"Yabhadharwa",
+"Not yet paid":"Haisati yabhadharwa",
+"Overdue":"Yanoka",
+"Due today":"Inofanira kubhadharwa nhasi",
+"Pending":"Yakamirira",
+"Weekly rent":"Rendi yevhiki nevhiki",
+"Vendor:":"Mutengesi:",
+"Table:":"Tafura:",
+"Reference:":"Nhamba yereferensi:",
+"Paid:":"Yabhadharwa:",
+"Method:":"Nzira yekubhadhara:",
+"Weekly rent":"Rendi yevhiki nevhiki",
+"Make a payment":"Bhadhara",
+"Rent status":"Mamiriro erendi",
+"This week is marked paid.":"Rendi yevhiki ino yabhadharwa.",
+"Your next weekly payment is due":"Rendi yako yevhiki inotevera inofanira kubhadharwa",
+"Return to dashboard":"Dzokera papeji yemutengesi",
+"Keep your table current.":"Chengeta rendi yetafura yako ichibhadharwa nenguva.",
+"Review the weekly rent amount before continuing.":"Ongorora mari yerendi yevhiki usati waenderera.",
+"Rent period: one week":"Nguva yerendi: vhiki rimwe",
+"Due date:":"Zuva rekubhadhara:",
+"Pay with EcoCash":"Bhadhara neEcoCash",
+"EcoCash number":"Nhamba yeEcoCash",
+"Frontend preview only. This button will not contact EcoCash or collect money.":"Preview yesaiti chete. Bhatani iri haritauri neEcoCash uye haritambiri mari.",
+"Cancel and return":"Kanzura uye dzokera",
+"Payment preview recorded as paid on this browser. No money was collected.":"Muenzaniso wekubhadhara warekodhwa sewakabhadharwa mubrowser rino. Hapana mari yakatorwa.",
+"Payment status updated":"Mamiriro ekubhadhara agadziridzwa",
+"Weekly table rent":"Rendi yetafura yevhiki",
+"Date:":"Zuva:",
+"Method: EcoCash preview":"Nzira: Muenzaniso weEcoCash",
+"Next rent due:":"Rendi inotevera inofanira kubhadharwa:",
+"Your rent is marked paid in this preview. Staff still need to verify a new table request.":"Rendi yako yaratidzwa seyabhadharwa mupreview ino. Vashandi vachiri kufanira kusimbisa chikumbiro chitsva chetafura.",
+"Back to dashboard":"Dzokera kupeji yemutengesi",
+"Request declined.":"Chikumbiro charambwa.",
+"Not set":"Haina kuiswa",
+"Available":"Iripo",
+"Taken":"Yatorwa",
+"Declined":"Yarambwa",
+"Overdue":"Yanoka",
+"Due today":"Inofanira kubhadharwa nhasi",
+"Paid":"Yabhadharwa",
+"No table requests are awaiting review.":"Hapana zvikumbiro zvematafura zvakamirira kuongororwa.",
+"This page does not exist.":"Peji iri haripo.",
+"Let’s get you back.":"Ngatikudzoserei.",
+"Back to home":"Dzokera kumba",
+"Welcome | Bindura Market Place":"Kugamuchirwa | Bindura Market Place",
+"About | Bindura Market Place":"Nezvemusika | Bindura Market Place",
+"Find a table | Bindura Market Place":"Tsvaga tafura | Bindura Market Place",
+"Vendor sign in | Bindura Market Place":"Kupinda kwemutengesi | Bindura Market Place",
+"Staff sign in | Bindura Market Place":"Kupinda kwevashandi | Bindura Market Place",
+"Register | Bindura Market Place":"Kunyoresa | Bindura Market Place",
+"How to register | Bindura Market Place":"Maitiro ekunyoresa | Bindura Market Place",
+"Vendor dashboard | Bindura Market Place":"Peji yemutengesi | Bindura Market Place",
+"Staff dashboard | Bindura Market Place":"Peji revashandi | Bindura Market Place",
+"Make a payment | Bindura Market Place":"Bhadhara | Bindura Market Place",
+"Vendor guide | Bindura Market Place":"Nhungamiro yevatengesi | Bindura Market Place",
+"Page not found":"Peji harina kuwanikwa"
+};
+const shonaToEnglish=new Map(Object.entries(englishToShona).map(([english,shona])=>[shona,english]));
+let selectedLanguage=localStorage.getItem("bindura-market-language")==="sn"?"sn":"en";
+const shonaMonths={Jan:"Ndira",Feb:"Kukadzi",Mar:"Kurume",Apr:"Kubvumbi",May:"Chivabvu",Jun:"Chikumi",Jul:"Chikunguru",Aug:"Nyamavhuvhu",Sep:"Gunyana",Oct:"Gumiguru",Nov:"Mbudzi",Dec:"Zvita"};
+const englishMonths=Object.fromEntries(Object.entries(shonaMonths).map(([english,shona])=>[shona,english]));
+function translateDate(value,target){
+let match;
+if(target==="sn"){
+match=value.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}), (\d{4})$/);
+if(match)return match[2]+" "+shonaMonths[match[1]]+" "+match[3];
+}else{
+match=value.match(/^(\d{1,2}) (Ndira|Kukadzi|Kurume|Kubvumbi|Chivabvu|Chikumi|Chikunguru|Nyamavhuvhu|Gunyana|Gumiguru|Mbudzi|Zvita) (\d{4})$/);
+if(match)return englishMonths[match[2]]+" "+match[1]+", "+match[3];
+}
+return value;
+}
+function translateText(value,target){
+const trimmed=value.trim();
+if(target==="sn"&&Object.prototype.hasOwnProperty.call(englishToShona,trimmed))return value.replace(trimmed,englishToShona[trimmed]);
+if(target!=="sn"&&shonaToEnglish.has(trimmed))return value.replace(trimmed,shonaToEnglish.get(trimmed));
+const translatedDate=translateDate(trimmed,target);if(translatedDate!==trimmed)return value.replace(trimmed,translatedDate);
+if(target==="sn"){
+let match=trimmed.match(/^Hello, (.+)\.$/);if(match)return value.replace(trimmed,"Mhoro, "+match[1]+".");
+match=trimmed.match(/^Rent is (\$\d+(?:\.\d{2})?) per week\. A new table request becomes Taken only after staff verifies it\.$/);if(match)return value.replace(trimmed,"Rendi i"+match[1]+" pasvondo. Chikumbiro chitsva chetafura chinosimbiswa nevashandi chete.");
+match=trimmed.match(/^This week is marked paid in the frontend preview\. Next payment is due (.+)\.$/);if(match)return value.replace(trimmed,"Rendi yevhiki ino yaratidzwa seyabhadharwa mupreview. Kubhadhara kunotevera kunofanira kuitwa "+translateDate(match[1],"sn")+".");
+match=trimmed.match(/^Your next weekly payment is due (.+)\.$/);if(match)return value.replace(trimmed,"Rendi yako yevhiki inotevera inofanira kubhadharwa "+translateDate(match[1],"sn")+".");
+match=trimmed.match(/^(Due date|Next rent due|Vendor|Table|Reference|Date|Paid|Method): (.+)$/);if(match){const labels={"Due date":"Zuva rekubhadhara","Next rent due":"Rendi inotevera inofanira kubhadharwa","Vendor":"Mutengesi","Table":"Tafura","Reference":"Nhamba yereferensi","Date":"Zuva","Paid":"Yabhadharwa","Method":"Nzira yekubhadhara"};return value.replace(trimmed,labels[match[1]]+": "+translateDate(match[2],"sn"));}
+match=trimmed.match(/^(\d+) tables? shown in row ([A-D])\.$/);if(match)return value.replace(trimmed,match[1]+" matafura aratidzwa mumutsetse "+match[2]+".");
+match=trimmed.match(/^No tables match that number in row ([A-D])\.$/);if(match)return value.replace(trimmed,"Hapana tafura inoenderana nenhamba iyoyo mumutsetse "+match[1]+".");
+match=trimmed.match(/^Table ([A-D]\d{1,3}), (available|taken|awaiting verification)$/);if(match)return value.replace(trimmed,"Tafura "+match[1]+", "+({available:"iripo",taken:"yatorwa","awaiting verification":"yakamirira kusimbiswa"}[match[2]]) );
+match=trimmed.match(/^Table ([A-D]\d{1,3})$/);if(match)return value.replace(trimmed,"Tafura "+match[1]);
+match=trimmed.match(/^Request ([A-D]\d{1,3})$/);if(match)return value.replace(trimmed,"Kumbira "+match[1]);
+match=trimmed.match(/^e\.g\. ([A-D])(\d{1,3})$/);if(match)return value.replace(trimmed,"semuenzaniso "+match[1]+match[2]);
+}else{
+let match=trimmed.match(/^Mhoro, (.+)\.$/);if(match)return value.replace(trimmed,"Hello, "+match[1]+".");
+match=trimmed.match(/^Rendi i(\$\d+(?:\.\d{2})?) pasvondo\. Chikumbiro chitsva chetafura chinosimbiswa nevashandi chete\.$/);if(match)return value.replace(trimmed,"Rent is "+match[1]+" per week. A new table request becomes Taken only after staff verifies it.");
+match=trimmed.match(/^Rendi yevhiki ino yaratidzwa seyabhadharwa mupreview\. Kubhadhara kunotevera kunofanira kuitwa (.+)\.$/);if(match)return value.replace(trimmed,"This week is marked paid in the frontend preview. Next payment is due "+translateDate(match[1],"en")+".");
+match=trimmed.match(/^Rendi yako yevhiki inotevera inofanira kubhadharwa (.+)\.$/);if(match)return value.replace(trimmed,"Your next weekly payment is due "+translateDate(match[1],"en")+".");
+match=trimmed.match(/^(Zuva rekubhadhara|Rendi inotevera inofanira kubhadharwa|Mutengesi|Tafura|Nhamba yereferensi|Zuva|Yabhadharwa|Nzira yekubhadhara): (.+)$/);if(match){const labels={"Zuva rekubhadhara":"Due date","Rendi inotevera inofanira kubhadharwa":"Next rent due","Mutengesi":"Vendor","Tafura":"Table","Nhamba yereferensi":"Reference","Zuva":"Date","Yabhadharwa":"Paid","Nzira yekubhadhara":"Method"};return value.replace(trimmed,labels[match[1]]+": "+translateDate(match[2],"en"));}
+match=trimmed.match(/^(\d+) matafura aratidzwa mumutsetse ([A-D])\.$/);if(match)return value.replace(trimmed,match[1]+" tables shown in row "+match[2]+".");
+match=trimmed.match(/^Hapana tafura inoenderana nenhamba iyoyo mumutsetse ([A-D])\.$/);if(match)return value.replace(trimmed,"No tables match that number in row "+match[1]+".");
+match=trimmed.match(/^Tafura ([A-D]\d{1,3}), (iripo|yatorwa|yakamirira kusimbiswa)$/);if(match)return value.replace(trimmed,"Table "+match[1]+", "+({iripo:"available",yatorwa:"taken","yakamirira kusimbiswa":"awaiting verification"}[match[2]]));
+match=trimmed.match(/^Tafura ([A-D]\d{1,3})$/);if(match)return value.replace(trimmed,"Table "+match[1]);
+match=trimmed.match(/^Kumbira ([A-D]\d{1,3})$/);if(match)return value.replace(trimmed,"Request "+match[1]);
+match=trimmed.match(/^semuenzaniso ([A-D])(\d{1,3})$/);if(match)return value.replace(trimmed,"e.g. "+match[1]+match[2]);
+}
+return value;
+}
+function applyLanguage(){
+const routeName=location.hash.slice(1);
+const targetLanguage=routeName==="office"||routeName==="staff-login"?"en":selectedLanguage;
+document.documentElement.lang=targetLanguage;
+const select=document.getElementById("language-select");
+if(select)select.value=selectedLanguage;
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let node;
+while(node=walker.nextNode()){
+if(node.parentElement&&node.parentElement.closest("script,style,[translate='no']"))continue;
+const translated=translateText(node.nodeValue,targetLanguage);
+if(translated!==node.nodeValue)node.nodeValue=translated;
+}
+document.querySelectorAll("body [aria-label],body [placeholder],body [title]").forEach(element=>{
+for(const attribute of ["aria-label","placeholder","title"]){
+if(element.hasAttribute(attribute))element.setAttribute(attribute,translateText(element.getAttribute(attribute),targetLanguage));
+}
+});
+document.title=translateText(document.title,targetLanguage);
+}
+const languageSelect=document.getElementById("language-select");
+languageSelect.value=selectedLanguage;
+languageSelect.addEventListener("change",()=>{
+selectedLanguage=languageSelect.value==="sn"?"sn":"en";
+localStorage.setItem("bindura-market-language",selectedLanguage);
+applyLanguage();
+});
+window.addEventListener("storage",event=>{
+if(event.key==="bindura-market-language"){
+selectedLanguage=event.newValue==="sn"?"sn":"en";
+applyLanguage();
+}
+});
+const languageObserver=new MutationObserver(applyLanguage);
+languageObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+applyLanguage();
+</script>
+</body></html>
